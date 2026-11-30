@@ -1,0 +1,12 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "git-skills",
+  "version": "0.3.1",
+  "description": "AI Skills for git workflow: classic-style commit messages, PR title/description generation, and branch naming.",
+  "author": {
+    "name": "kin0992"
+  },
+  "repository": "https://github.com/kin0992/dev-toolkit",
+  "license": "MIT",
+  "keywords": ["git", "commit", "pull-request", "branch", "skills"]
+}

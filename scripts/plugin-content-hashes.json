@@ -1,0 +1,14 @@
+{
+  "engineering-skills": {
+    "version": "0.1.1",
+    "hash": "sha256:8df286eec03091ea93e0a3622d12e0df1a952708cf14b44e9c656c0c32b1f227"
+  },
+  "git-skills": {
+    "version": "0.3.1",
+    "hash": "sha256:8bcea68e0526640b8418ba1284a3a1cf323870fc8228063cd9c094e0b2fe2889"
+  },
+  "project-manager": {
+    "version": "0.1.0",
+    "hash": "sha256:c441f7df0ff3e7f079e8d9a19691873053fb53eae480039517f991e0b1c74dd2"
+  }
+}

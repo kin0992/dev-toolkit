@@ -22,7 +22,7 @@
     "changeset": "changeset",
     "version-packages": "changeset version && pnpm marketplace:sync",
     "release": "turbo run build && changeset publish",
-    "marketplace:sync": "node scripts/sync-marketplace.mjs",
+    "marketplace:sync": "node scripts/sync-marketplace.mjs && oxfmt scripts/plugin-content-hashes.json .github/plugin plugins",
     "marketplace:check": "node scripts/sync-marketplace.mjs --check"
   },
   "devDependencies": {

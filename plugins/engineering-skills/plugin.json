@@ -1,0 +1,12 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "engineering-skills",
+  "version": "0.1.1",
+  "description": "AI Skills for engineering workflows: triage unresolved pull-request review comments and draft approval-gated replies.",
+  "author": {
+    "name": "kin0992"
+  },
+  "repository": "https://github.com/kin0992/dev-toolkit",
+  "license": "MIT",
+  "keywords": ["engineering", "github", "pull-request", "code-review", "skills"]
+}
