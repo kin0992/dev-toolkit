@@ -7,5 +7,5 @@
   },
   "license": "MIT",
   "keywords": ["github", "project-management", "issues", "triage", "agent"],
-  "agents": ["./agents/triage.agent.md"]
+  "agents": ["./com.github.copilot/agents/triage.agent.md"]
 }
