@@ -331,6 +331,7 @@ Each plugin ships dual manifests so it works in:
 
 - **GitHub Copilot CLI** and **VS Code** — via `.github/plugin.json`
 - **Claude Code** — via `.claude-plugin/plugin.json`
+- **Any [Agent Plugins](https://agent-plugins.org) client** — via the portable root `plugin.json` (`skills/` is discovered by convention). The `project-manager` agents are not part of the portable spec, so only its Copilot/Claude manifests expose them.
 
 Skills load **on demand**: Copilot/Claude only pull a skill into context when it matches the current task, so installing a plugin has no token cost when its skills are not relevant.
 

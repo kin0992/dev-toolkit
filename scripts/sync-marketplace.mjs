@@ -55,6 +55,24 @@ for (const marketplacePath of MARKETPLACES) {
   }
 }
 
+// Keep the portable Agent Plugins manifest (agent-plugins.org) in sync too.
+const portableSources = new Set(
+  MARKETPLACES.flatMap((p) => readJson(p).plugins ?? []).map((plugin) => plugin.source),
+);
+for (const source of portableSources) {
+  const portablePath = resolve(repoRoot, source, 'plugin.json');
+  const portable = readJson(portablePath);
+  const expected = pluginVersion(source);
+  if (portable.version !== expected) {
+    drifted = true;
+    console.log(`${portablePath}: ${portable.name} ${portable.version} -> ${expected}`);
+    if (!checkOnly) {
+      portable.version = expected;
+      writeFileSync(portablePath, JSON.stringify(portable, null, 2) + '\n');
+    }
+  }
+}
+
 if (drifted && checkOnly) {
   console.error('\nMarketplace plugin versions are out of sync with plugin.json sources.');
   console.error('Run `pnpm marketplace:sync` to fix.');

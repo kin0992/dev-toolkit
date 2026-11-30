@@ -1,0 +1,12 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "project-manager",
+  "version": "0.1.0",
+  "description": "Project management agents for GitHub: capture rough ideas/bugs into well-formed issues, attach them to a GitHub Project board, and move existing items through their lifecycle.",
+  "author": {
+    "name": "kin0992"
+  },
+  "repository": "https://github.com/kin0992/dev-toolkit",
+  "license": "MIT",
+  "keywords": ["github", "project-management", "issues", "triage", "agent"]
+}
