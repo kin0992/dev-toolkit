@@ -29,10 +29,10 @@
   },
   "devDependencies": {
     "@kin0992/oxc-config": "workspace:*",
-    "@vitest/coverage-v8": "^5.1.0",
+    "@vitest/coverage-v8": "^5.1.2",
     "oxfmt": "catalog:core",
     "oxlint": "catalog:core",
-    "vitest": "^5.1.0"
+    "vitest": "^5.1.2"
   },
   "peerDependencies": {
     "@vitest/coverage-v8": "^4.1.12 || ^5.0.0",

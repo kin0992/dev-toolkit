@@ -18,13 +18,13 @@
   },
   "dependencies": {
     "@pulumi/github": "^6.15.1",
-    "@pulumi/pulumi": "^3.274.1"
+    "@pulumi/pulumi": "^3.278.0"
   },
   "devDependencies": {
     "@kin0992/oxc-config": "workspace:*",
     "@types/node": "catalog:core",
     "oxfmt": "catalog:core",
     "oxlint": "catalog:core",
-    "typescript": "^5.9.3"
+    "typescript": "catalog:core"
   }
 }

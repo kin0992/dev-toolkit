@@ -8,10 +8,10 @@ allowBuilds:
 
 catalogs:
   core:
-    '@types/node': ^26.6.6
-    oxfmt: ^0.78.0
-    oxlint: ^1.93.0
-    typescript: ^7.0.2
+    '@types/node': ^26.6.11
+    oxfmt: ^0.80.0
+    oxlint: ^1.95.0
+    typescript: ^6.0.3
 
 autoInstallPeers: true
 strictPeerDependencies: false
