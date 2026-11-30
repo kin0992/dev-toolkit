@@ -70,6 +70,12 @@ new category:
 3. Register the plugin in `.github/plugin/marketplace.json` and
    `.claude-plugin/marketplace.json`.
 
+When you change a skill or agent, bump `version` in the plugin's
+`.claude-plugin/plugin.json` and `.github/plugin.json`, then run
+`pnpm marketplace:sync`. Clients cache plugins by version, so an unbumped
+change never reaches existing installs; `pnpm marketplace:check` fails in CI
+until the bump is made.
+
 `waza` enforces SKILL token budgets via `.waza.yaml`; the eval workflow runs
 on PRs that touch skills or evals.
 
