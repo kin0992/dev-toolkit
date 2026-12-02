@@ -194,6 +194,17 @@ jobs:
 | `pulumi-token-type`   | no       | `organization` | OIDC token type: `organization`, `team` or `personal`.                                                                            |
 | `pulumi-token-scope`  | no       | `''`           | Required for `team` (`team:NAME`) and `personal` (`user:NAME`) tokens.                                                            |
 
+**Secrets:**
+
+| Secret                  | Required | Description                                                                                                                                            |
+| ----------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `PULUMI_ACCESS_TOKEN`   | no       | Pulumi Cloud access token. Omit when using OIDC with a self-managed backend.                                                                           |
+| `GITHUB_PROVIDER_TOKEN` | no       | GitHub API token passed to Pulumi as `GITHUB_TOKEN` when no App is configured. See [GitHub provider authentication](#github-provider-authentication).  |
+| `APP_ID`                | no       | GitHub App ID. With `APP_PRIVATE_KEY`, the job mints an installation token scoped to the calling repository and passes it to Pulumi as `GITHUB_TOKEN`. |
+| `APP_PRIVATE_KEY`       | no       | Private key (PEM) of that GitHub App.                                                                                                                  |
+
+Set `APP_ID` and `APP_PRIVATE_KEY` when the stack uses the **GitHub provider** (for example a stack that manages the repository's own settings, Actions secrets or collaborators): without a token, the provider's API calls fail with `401 Requires authentication`. The token carries the App installation's permissions, so grant the App what the stack manages (e.g. Administration, Secrets and Issues: read and write). With `secrets: inherit`, repository secrets with these names are passed automatically.
+
 ### IaC deploy (Pulumi up)
 
 To run `pulumi up` automatically on pushes to main (or manually):
@@ -234,6 +245,17 @@ jobs:
 | `pulumi-token-type`   | no       | `organization` | OIDC token type: `organization`, `team` or `personal`.                                                                      |
 | `pulumi-token-scope`  | no       | `''`           | Required for `team` (`team:NAME`) and `personal` (`user:NAME`) tokens.                                                      |
 
+**Secrets:**
+
+| Secret                  | Required | Description                                                                                                                                            |
+| ----------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `PULUMI_ACCESS_TOKEN`   | no       | Pulumi Cloud access token. Omit when using OIDC with a self-managed backend.                                                                           |
+| `GITHUB_PROVIDER_TOKEN` | no       | GitHub API token passed to Pulumi as `GITHUB_TOKEN` when no App is configured. See [GitHub provider authentication](#github-provider-authentication).  |
+| `APP_ID`                | no       | GitHub App ID. With `APP_PRIVATE_KEY`, the job mints an installation token scoped to the calling repository and passes it to Pulumi as `GITHUB_TOKEN`. |
+| `APP_PRIVATE_KEY`       | no       | Private key (PEM) of that GitHub App.                                                                                                                  |
+
+Set `APP_ID` and `APP_PRIVATE_KEY` when the stack uses the **GitHub provider** (for example a stack that manages the repository's own settings, Actions secrets or collaborators): without a token, the provider's API calls fail with `401 Requires authentication`. The token carries the App installation's permissions, so grant the App what the stack manages (e.g. Administration, Secrets and Issues: read and write). With `secrets: inherit`, repository secrets with these names are passed automatically.
+
 ### Pulumi OIDC login
 
 Both IaC workflows can swap the long-lived `PULUMI_ACCESS_TOKEN` secret for a
@@ -270,6 +292,9 @@ GitHub provider and does not already configure its credential, supply a
 repo-scoped `GITHUB_PROVIDER_TOKEN`. Both reusable workflows pass it to Pulumi
 as `GITHUB_TOKEN`, only for the preview or deploy step. Pass the secret by name
 or store it on a protected GitHub environment selected by `with.environment`.
+Alternatively, pass `APP_ID` and `APP_PRIVATE_KEY` and the job mints a
+repo-scoped GitHub App installation token instead. When both are supplied, the
+App token wins over `GITHUB_PROVIDER_TOKEN`.
 Do not grant provider or Pulumi Cloud credentials to unreviewed PR code;
 preview runs the checked-out Pulumi program.
 
